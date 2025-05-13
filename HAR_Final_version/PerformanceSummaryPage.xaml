@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sfChart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+             x:Class="HAR_Final_version.PerformanceSummaryPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#1E1E1E">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="PieLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="TextColor" Value="Orange"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <!-- Title + Avatar-->
+            <Grid ColumnDefinitions="3*,*,*">
+                <Label Grid.Column="0"
+                       Text="Performance Report"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Grid.Column="1"
+                       Text="TTVo"
+                       FontSize="16"
+                       VerticalTextAlignment="Center"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="End"
+                       Margin="0, 0, -36, 0"/>
+
+                <Image Grid.Column="2" 
+                       Source="user_icon_2.png"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center" />
+            </Grid>
+            
+            <!-- Tab Select: Day, Week, Month-->
+            <Grid ColumnDefinitions="*,*,*">
+                <Button Text="Day" Grid.Column="0" Clicked="OnDaySelected">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#333333', Dark='#333333'}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light='White', Dark='White'}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTab}" Value="Day">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#757575', Dark='#757575'}"  />
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Text="Week" Grid.Column="1" Clicked="OnWeekSelected">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#333333', Dark='#333333'}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light='White', Dark='White'}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTab}" Value="Week">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#757575', Dark='#757575'}"  />
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Text="Month" Grid.Column="2" Clicked="OnMonthSelected">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#333333', Dark='#333333'}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light='White', Dark='White'}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTab}" Value="Month">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light='#757575', Dark='#757575'}"  />
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+
+            <!-- Dropdown for Exercise -->
+            <Picker Title="Choose Exercise"
+                    ItemsSource="{Binding ExerciseList}"
+                    SelectedItem="{Binding SelectedExercise}"
+                    TitleColor="#C1D7EC"
+                    TextColor="White"
+                    BackgroundColor="#333333" 
+                    HeightRequest="18"/>
+
+             <!--Bar + Line Chart--> 
+            <Label Text="Muscular Performance" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center" TextColor="White" />
+
+            <sfChart:SfCartesianChart BackgroundColor="#2D2D2D" HeightRequest="220" >
+                <sfChart:SfCartesianChart.XAxes>
+                    <sfChart:CategoryAxis>
+                        <sfChart:CategoryAxis.Title>
+                            <sfChart:ChartAxisTitle Text="327 Repetitions" TextColor="White" />
+                        </sfChart:CategoryAxis.Title>
+                        <sfChart:CategoryAxis.LabelStyle>
+                            <sfChart:ChartAxisLabelStyle TextColor="LightGray" />
+                        </sfChart:CategoryAxis.LabelStyle>
+                    </sfChart:CategoryAxis>
+                </sfChart:SfCartesianChart.XAxes>
+
+                <sfChart:SfCartesianChart.YAxes>
+                    <sfChart:NumericalAxis>
+                        <sfChart:NumericalAxis.Title>
+                            <sfChart:ChartAxisTitle Text="Repetition" TextColor="White" />
+                        </sfChart:NumericalAxis.Title>
+                        <sfChart:NumericalAxis.LabelStyle>
+                            <sfChart:ChartAxisLabelStyle TextColor="LightGray" />
+                        </sfChart:NumericalAxis.LabelStyle>
+
+                        <sfChart:NumericalAxis.Minimum>0</sfChart:NumericalAxis.Minimum>
+                        <sfChart:NumericalAxis.Maximum>80</sfChart:NumericalAxis.Maximum>
+                    </sfChart:NumericalAxis>
+                </sfChart:SfCartesianChart.YAxes>
+
+                <sfChart:SfCartesianChart.PaletteBrushes>
+                    <SolidColorBrush Color="#FFCDD2" />
+                    <SolidColorBrush Color="#EF9A9A" />
+                    <SolidColorBrush Color="#D32F2F" />
+                </sfChart:SfCartesianChart.PaletteBrushes>
+
+                <sfChart:ColumnSeries ItemsSource="{Binding BarChartWithFatigue}"
+                                      XBindingPath="Day"
+                                      YBindingPath="Reps"
+                                      EnableTooltip="True"
+                                      PaletteBrushes="{Binding CustomBrushes}" 
+                                      ShowDataLabels="True">
+                    <sfChart:ColumnSeries.DataLabelSettings>
+                        <sfChart:CartesianDataLabelSettings LabelPlacement="Inner"/>
+                    </sfChart:ColumnSeries.DataLabelSettings>
+                </sfChart:ColumnSeries>
+
+                    <sfChart:LineSeries ItemsSource="{Binding BarChartWithFatigue}"
+                                    XBindingPath="Day"
+                                    YBindingPath="Time"
+                                    EnableTooltip="True"
+                                    Fill="Orange"
+                                    ShowDataLabels="True">
+                    <sfChart:LineSeries.DataLabelSettings>
+                        <sfChart:CartesianDataLabelSettings LabelPlacement="Center"/>
+                    </sfChart:LineSeries.DataLabelSettings>
+                </sfChart:LineSeries>                
+            </sfChart:SfCartesianChart>
+
+            <!-- Gradient Bar with Labels -->
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" BackgroundColor="#333333" HeightRequest="20" Margin="0 , -10, 0, 0">
+                <Label Text="Non-fatigue"
+                       TextColor="White"
+                       FontSize="10"
+                       VerticalOptions="Center"
+                       Margin="0,0,8,0"/>
+                <Border HeightRequest="12"
+                        BackgroundColor="Transparent"
+                        StrokeThickness="0"
+                        VerticalOptions="Center"
+                        Grid.Column="1"
+                        HorizontalOptions="FillAndExpand"
+                        Margin="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <!--<GradientStop Color="#FFCDD2" Offset="0.0"/>-->
+                            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+                            <GradientStop Color="#E57373" Offset="0.5"/>
+                            <GradientStop Color="#8B0000" Offset="1.0"/>
+                            <!--<GradientStop Color="#D32F2F" Offset="1.0"/>-->
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Label Text="Fatigue"
+                       TextColor="White"
+                       FontSize="10"
+                       VerticalOptions="Center"
+                       HorizontalOptions="End"
+                       Margin="8,0,0,0"
+                       Grid.Column="2"/>
+            </Grid>
+
+            <!--<Grid ColumnDefinitions="*,4*" VerticalOptions="Center" BackgroundColor="#333333" HeightRequest="20" Margin="0, -10, 0, 0">
+                --><!-- Label trái --><!--
+                <Label Grid.Column="0"
+                       Text="Timer"
+                       TextColor="White"
+                       FontSize="12"
+                       VerticalOptions="Start"/>
+                --><!-- Gradient bar --><!--
+                <BoxView Grid.Column="1"
+                         HeightRequest="2"
+                         WidthRequest="230"
+                         BackgroundColor="Orange"
+                         HorizontalOptions="Start"
+                         Margin="0, 5 ,0, 3" />
+            </Grid>-->
+
+
+            <!-- Pie Chart: Muscle Activation -->
+            <Label Text="Muscle Activation (%)" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center" TextColor="White"/>
+            <HorizontalStackLayout Spacing="10">
+                <!-- Pie Chart-->
+                <sfChart:SfCircularChart BackgroundColor="#2D2D2D" HeightRequest="200" WidthRequest="150">
+                    <sfChart:SfCircularChart.Legend>
+                        <sfChart:ChartLegend IsVisible="False"
+                                             Placement="Bottom" />
+                    </sfChart:SfCircularChart.Legend>
+
+                    <sfChart:PieSeries ItemsSource="{Binding MuscleActivations}"
+                                       XBindingPath="Region"
+                                       YBindingPath="Percentage"
+                                       PaletteBrushes="{Binding PieChartBrushes}"
+                                       EnableTooltip="True"
+                                       ShowDataLabels="True">
+
+                        <sfChart:PieSeries.DataLabelSettings>
+                            <sfChart:CircularDataLabelSettings LabelPosition="Inside"
+                                                               LabelStyle="{DynamicResource PieLabelStyle}"
+                                                               UseSeriesPalette="True"/>
+                        </sfChart:PieSeries.DataLabelSettings>
+                    </sfChart:PieSeries>
+                </sfChart:SfCircularChart>
+
+                <!-- Stack Bar Chart-->
+                <sfChart:SfCartesianChart BackgroundColor="#333333" HeightRequest="200" WidthRequest="180">
+
+                    <sfChart:SfCartesianChart.XAxes>
+                        <sfChart:CategoryAxis>
+                            <sfChart:CategoryAxis.LabelStyle>
+                                <sfChart:ChartAxisLabelStyle TextColor="White" />
+                            </sfChart:CategoryAxis.LabelStyle>
+                        </sfChart:CategoryAxis>
+                    </sfChart:SfCartesianChart.XAxes>
+
+                    <sfChart:SfCartesianChart.YAxes>
+                        <sfChart:NumericalAxis>
+                            <sfChart:NumericalAxis.Title>
+                                <sfChart:ChartAxisTitle TextColor="White" />
+                            </sfChart:NumericalAxis.Title>
+                            <sfChart:NumericalAxis.LabelStyle>
+                                <sfChart:ChartAxisLabelStyle TextColor="White" />
+                            </sfChart:NumericalAxis.LabelStyle>
+                            <sfChart:NumericalAxis.Minimum>0</sfChart:NumericalAxis.Minimum>
+                            <sfChart:NumericalAxis.Maximum>100</sfChart:NumericalAxis.Maximum>
+                            <sfChart:NumericalAxis.Interval>25</sfChart:NumericalAxis.Interval>
+                        </sfChart:NumericalAxis>
+                    </sfChart:SfCartesianChart.YAxes>
+
+                    <sfChart:SfCartesianChart.Series>
+                        <sfChart:StackingColumnSeries ItemsSource="{Binding ChartWithFatigue}"
+                                                      XBindingPath="Day"
+                                                      YBindingPath="DeltoidReps"
+                                                      Label="Deltoid"
+                                                      EnableTooltip="True">
+                            <sfChart:StackingColumnSeries.Fill>
+                                <SolidColorBrush Color="#C1D7EC" />
+                            </sfChart:StackingColumnSeries.Fill>
+                        </sfChart:StackingColumnSeries>
+
+                        <sfChart:StackingColumnSeries ItemsSource="{Binding ChartWithFatigue}"
+                                                      XBindingPath="Day"
+                                                      YBindingPath="UpperArmReps"
+                                                      Label="Upper Arm"
+                                                      EnableTooltip="True">
+                            <sfChart:StackingColumnSeries.Fill>
+                                <SolidColorBrush Color="#EDC2EF" />
+                            </sfChart:StackingColumnSeries.Fill>
+                        </sfChart:StackingColumnSeries>
+
+                        <sfChart:StackingColumnSeries ItemsSource="{Binding ChartWithFatigue}"
+                                                      XBindingPath="Day"
+                                                      YBindingPath="LowerArmReps"
+                                                      Label="Lower Arm"
+                                                      EnableTooltip="True">
+                            <sfChart:StackingColumnSeries.Fill>
+                                <SolidColorBrush Color="#23A8DA" />
+                            </sfChart:StackingColumnSeries.Fill>
+                        </sfChart:StackingColumnSeries>
+                    </sfChart:SfCartesianChart.Series>
+                </sfChart:SfCartesianChart>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <!-- Deltoid -->
+                <HorizontalStackLayout Spacing="4">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#C1D7EC" CornerRadius="2"/>
+                    <Label Text="Deltoid" TextColor="White" FontSize="12" VerticalTextAlignment="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Upper Arm -->
+                <HorizontalStackLayout Spacing="4">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#EDC2EF" CornerRadius="2"/>
+                    <Label Text="Upper Arm" TextColor="White" FontSize="12" VerticalTextAlignment="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Lower Arm -->
+                <HorizontalStackLayout Spacing="4">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#23A8DA" CornerRadius="2"/>
+                    <Label Text="Lower Arm" TextColor="White" FontSize="12" VerticalTextAlignment="Center"/>
+                </HorizontalStackLayout>
+
+            </HorizontalStackLayout>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
