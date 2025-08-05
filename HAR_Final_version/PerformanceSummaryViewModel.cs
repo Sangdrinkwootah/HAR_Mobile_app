@@ -148,9 +148,9 @@ namespace HAR_Final_version
             CustomBrushes.Clear();
 
             string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
-            int[] deltoid = { 70, 72, 70, 80, 68, 72, 78 };
-            int[] upperArm = { 15, 15, 14, 12, 13, 12, 15 };
-            int[] lowerArm = { 15, 13, 16, 8, 19, 16, 7 };
+            int[] deltoid = { 65, 67, 66, 71, 68, 67, 69 };
+            int[] upperArm = { 25, 20, 22, 22, 27, 19, 21 };
+            int[] lowerArm = { 10, 13, 12, 7, 5, 14, 10 };
             double[] time = { 102, 108, 116, 128, 137, 143, 156 };
 
             for (int i = 0; i < 7; i++)
@@ -187,9 +187,9 @@ namespace HAR_Final_version
 
 
             MuscleActivations.Clear();
-            MuscleActivations.Add(new MuscleActivationItem { Region = "Deltoid ", Percentage = 73 });
-            MuscleActivations.Add(new MuscleActivationItem { Region = "Lower Arm", Percentage = 14 });
-            MuscleActivations.Add(new MuscleActivationItem { Region = "Upper Arm", Percentage = 13 });
+            MuscleActivations.Add(new MuscleActivationItem { Region = "Deltoid ", Percentage = 68 });
+            MuscleActivations.Add(new MuscleActivationItem { Region = "Upper Arm", Percentage = 22 });
+            MuscleActivations.Add(new MuscleActivationItem { Region = "Lower Arm", Percentage = 10 });
 
             MuscleDistributions.Clear();
             MuscleDistributions.Add(new MuscleActivationDistribution
